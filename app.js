@@ -27,7 +27,9 @@ function formatarMoeda(valor) {
 }
 
 function atualizarInterface() {
+  const totalArrecadado = inscritos.reduce((total, inscrito) => total + inscrito.valor, 0);
   totalInscritosEl.textContent = inscritos.length;
+  totalArrecadadoEl.textContent = formatarMoeda(totalArrecadado);
 
   listaInscritosEl.innerHTML = "";
   inscritos.forEach((item) => {
